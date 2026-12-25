@@ -6,6 +6,9 @@ It turns human-edited agent source into a deterministic Agent Kit lock and VS Co
 It does not execute capabilities, own environment preparation or provider setup, deploy anything,
 persist Agent Instance state, or manage agents.
 
+See the [agent template source, build, and verification contract](docs/agent-template-contract.md)
+for behavior evidence, known gaps, and contributor guidance.
+
 This repository is intended to become a GitHub template after implementation and independent
 review. The future flow is:
 
@@ -36,6 +39,9 @@ Generated, reviewable outputs:
   revisions, requirements, registry-entry digests, and adapter version selected by Agent Kit.
 - `.github/agents/<agent-id>.agent.md` is the generated VS Code agent adapter.
 - `.vscode/mcp.json` is the generated VS Code MCP configuration.
+
+The placeholder `generated/.gitkeep` is not a build output; the `generated/` directory currently
+contains no generated files.
 
 The entire `.github/agents/` directory is owned by this generator for `*.agent.md` files. A build
 removes stale generated agent files, such as an adapter left by an agent ID change. Do not hand-edit
