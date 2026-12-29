@@ -183,6 +183,21 @@ is correct: findings are advisory and a human must review their substance and an
 The map is a local proposal, not an installed or passing check; integration awaits a reviewed,
 immutable Platform revision. Owner approval is still open.
 
+For this mapping PR, main was `d2f32142027b1091d16ad02686295bd35a820432`; the only open local PR
+was this one. Platform [pilot #37](https://github.com/ashergarland/agent-tool-platform/pull/37) is
+closed and its [consumer extension #39](https://github.com/ashergarland/agent-tool-platform/pull/39)
+is still draft. Local issues [#1](https://github.com/ashergarland/agent-composition-template/issues/1)
+and [#2](https://github.com/ashergarland/agent-composition-template/issues/2) remain overlapping
+work as described below.
+
+Verification: parsed the JSON with `python3 -m json.tool` and used local Python assertions to check
+the exact fields, nonempty values, safe existing paths, Markdown docs, and literal file/directory
+matching. The assertions covered each mapped area, the examples above, and similar unmatched path
+names. Relative Markdown links resolve, and `git diff --check` passed. No Markdown linter is
+configured. The shared checker, workflow integration, real Git rename/deletion handling, and
+missing-history behavior were not tested; no build or application tests were run for this
+documentation-only mapping. No owner approval is inferred from these checks.
+
 ## Verification record and overlapping work
 
 Checked against base/main `3a14d449b5044f983672c5b2ae328cb7aa2f2e8b`:
