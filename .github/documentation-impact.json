@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Canonical agent source",
+    "owner": "Template maintainer",
+    "paths": ["agent.yaml", "instructions/"],
+    "docs": ["docs/agent-template-contract.md"]
+  },
+  {
+    "name": "Routing and evaluation source",
+    "owner": "Agent owner and template maintainer",
+    "paths": ["routing/", "workflows/", "evaluations/"],
+    "docs": ["docs/agent-template-contract.md"]
+  },
+  {
+    "name": "Build inputs",
+    "owner": "Template maintainer",
+    "paths": ["scripts/build-agent.mjs", "package.json", "package-lock.json"],
+    "docs": ["docs/agent-template-contract.md"]
+  }
+]
