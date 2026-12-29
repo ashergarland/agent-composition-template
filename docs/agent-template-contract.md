@@ -166,6 +166,38 @@ update this contract and related guidance in the same PR. For an internal refact
 why behavior is unchanged and the regression evidence. These checks are advisory and do not replace
 existing repository checks.
 
+## Proposed documentation-impact mapping
+
+The template maintainer owns this proposed mapping at base revision
+`d2f32142027b1091d16ad02686295bd35a820432`; the underlying source and dependency versions remain
+those recorded above. Changes to `agent.yaml` or `instructions/` (canonical source),
+`routing/`, `workflows/`, or `evaluations/` (agent-owned policy locations), and
+`scripts/build-agent.mjs`, `package.json`, or `package-lock.json` (build inputs) should be reviewed
+against this contract, `docs/agent-template-contract.md`. The agent owner also owns any future
+cross-capability routing policy.
+
+Proposed acceptance examples: changing `agent.yaml` together with this contract is a matched
+documentation change; changing `agent.yaml` with only `README.md` is not. Changing only
+`README.md` is outside the mapped source paths. A match does not establish that the documentation
+is correct: findings are advisory and a human must review their substance and any explanation.
+The map is a local proposal, not an installed or passing check; integration awaits a reviewed,
+immutable Platform revision. Owner approval is still open.
+
+For this mapping PR, main was `d2f32142027b1091d16ad02686295bd35a820432`; the only open local PR
+was this one. Platform [pilot #37](https://github.com/ashergarland/agent-tool-platform/pull/37) is
+closed and its [consumer extension #39](https://github.com/ashergarland/agent-tool-platform/pull/39)
+is still draft. Local issues [#1](https://github.com/ashergarland/agent-composition-template/issues/1)
+and [#2](https://github.com/ashergarland/agent-composition-template/issues/2) remain overlapping
+work as described below.
+
+Verification: parsed the JSON with `python3 -m json.tool` and used local Python assertions to check
+the exact fields, nonempty values, safe existing paths, Markdown docs, and literal file/directory
+matching. The assertions covered each mapped area, the examples above, and similar unmatched path
+names. Relative Markdown links resolve, and `git diff --check` passed. No Markdown linter is
+configured. The shared checker, workflow integration, real Git rename/deletion handling, and
+missing-history behavior were not tested; no build or application tests were run for this
+documentation-only mapping. No owner approval is inferred from these checks.
+
 ## Verification record and overlapping work
 
 Checked against base/main `3a14d449b5044f983672c5b2ae328cb7aa2f2e8b`:
